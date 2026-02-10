@@ -2,6 +2,7 @@
 #ifndef ALIBABACLOUD_MODELS_LISTMULTIMODALSEARCHTASKREQUEST_HPP_
 #define ALIBABACLOUD_MODELS_LISTMULTIMODALSEARCHTASKREQUEST_HPP_
 #include <darabonba/Core.hpp>
+#include <vector>
 using namespace std;
 using json = nlohmann::json;
 namespace AlibabaCloud
@@ -14,11 +15,17 @@ namespace Models
   public:
     friend void to_json(Darabonba::Json& j, const ListMultimodalSearchTaskRequest& obj) { 
       DARABONBA_PTR_TO_JSON(DBClusterId, DBClusterId_);
+      DARABONBA_PTR_TO_JSON(DatasetIds, datasetIds_);
+      DARABONBA_PTR_TO_JSON(InputField, inputField_);
+      DARABONBA_PTR_TO_JSON(ModelMode, modelMode_);
       DARABONBA_PTR_TO_JSON(PageNumber, pageNumber_);
       DARABONBA_PTR_TO_JSON(PageSize, pageSize_);
     };
     friend void from_json(const Darabonba::Json& j, ListMultimodalSearchTaskRequest& obj) { 
       DARABONBA_PTR_FROM_JSON(DBClusterId, DBClusterId_);
+      DARABONBA_PTR_FROM_JSON(DatasetIds, datasetIds_);
+      DARABONBA_PTR_FROM_JSON(InputField, inputField_);
+      DARABONBA_PTR_FROM_JSON(ModelMode, modelMode_);
       DARABONBA_PTR_FROM_JSON(PageNumber, pageNumber_);
       DARABONBA_PTR_FROM_JSON(PageSize, pageSize_);
     };
@@ -34,12 +41,35 @@ namespace Models
     virtual void fromMap(const Darabonba::Json &obj) override { from_json(obj, *this); validate(); };
     virtual Darabonba::Json toMap() const override { Darabonba::Json obj; to_json(obj, *this); return obj; };
     virtual bool empty() const override { return this->DBClusterId_ == nullptr
-        && this->pageNumber_ == nullptr && this->pageSize_ == nullptr; };
+        && this->datasetIds_ == nullptr && this->inputField_ == nullptr && this->modelMode_ == nullptr && this->pageNumber_ == nullptr && this->pageSize_ == nullptr; };
     // DBClusterId Field Functions 
     bool hasDBClusterId() const { return this->DBClusterId_ != nullptr;};
     void deleteDBClusterId() { this->DBClusterId_ = nullptr;};
     inline string getDBClusterId() const { DARABONBA_PTR_GET_DEFAULT(DBClusterId_, "") };
     inline ListMultimodalSearchTaskRequest& setDBClusterId(string DBClusterId) { DARABONBA_PTR_SET_VALUE(DBClusterId_, DBClusterId) };
+
+
+    // datasetIds Field Functions 
+    bool hasDatasetIds() const { return this->datasetIds_ != nullptr;};
+    void deleteDatasetIds() { this->datasetIds_ = nullptr;};
+    inline const vector<string> & getDatasetIds() const { DARABONBA_PTR_GET_CONST(datasetIds_, vector<string>) };
+    inline vector<string> getDatasetIds() { DARABONBA_PTR_GET(datasetIds_, vector<string>) };
+    inline ListMultimodalSearchTaskRequest& setDatasetIds(const vector<string> & datasetIds) { DARABONBA_PTR_SET_VALUE(datasetIds_, datasetIds) };
+    inline ListMultimodalSearchTaskRequest& setDatasetIds(vector<string> && datasetIds) { DARABONBA_PTR_SET_RVALUE(datasetIds_, datasetIds) };
+
+
+    // inputField Field Functions 
+    bool hasInputField() const { return this->inputField_ != nullptr;};
+    void deleteInputField() { this->inputField_ = nullptr;};
+    inline string getInputField() const { DARABONBA_PTR_GET_DEFAULT(inputField_, "") };
+    inline ListMultimodalSearchTaskRequest& setInputField(string inputField) { DARABONBA_PTR_SET_VALUE(inputField_, inputField) };
+
+
+    // modelMode Field Functions 
+    bool hasModelMode() const { return this->modelMode_ != nullptr;};
+    void deleteModelMode() { this->modelMode_ = nullptr;};
+    inline string getModelMode() const { DARABONBA_PTR_GET_DEFAULT(modelMode_, "") };
+    inline ListMultimodalSearchTaskRequest& setModelMode(string modelMode) { DARABONBA_PTR_SET_VALUE(modelMode_, modelMode) };
 
 
     // pageNumber Field Functions 
@@ -59,6 +89,9 @@ namespace Models
   protected:
     // This parameter is required.
     shared_ptr<string> DBClusterId_ {};
+    shared_ptr<vector<string>> datasetIds_ {};
+    shared_ptr<string> inputField_ {};
+    shared_ptr<string> modelMode_ {};
     shared_ptr<int32_t> pageNumber_ {};
     shared_ptr<int32_t> pageSize_ {};
   };
